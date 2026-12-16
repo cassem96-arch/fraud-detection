@@ -1,8 +1,7 @@
-numpy
-pandas
-scikit-learn
-matplotlib
-
-
-
-
+# Versions used to produce artifacts/metrics.json.
+# scipy 1.15.3 keeps scikit-learn 1.6.1's L-BFGS iprint option working.
+numpy==2.2.6
+pandas==2.2.3
+scikit-learn==1.6.1
+matplotlib==3.10.3
+scipy==1.15.3
