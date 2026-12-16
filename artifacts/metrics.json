@@ -1,0 +1,760 @@
+{
+  "author": "Elliot Cassem",
+  "dataset": {
+    "name": "Credit Card Fraud Detection",
+    "provider": "Machine Learning Group, Universit\u00e9 Libre de Bruxelles (ULB) and Worldline",
+    "openml_id": 1597,
+    "download_url": "https://www.openml.org/data/v1/download/1673544/creditcard.arff",
+    "md5": "178bcf9bb1f31a3dfe12d0e577884add",
+    "license": "Open Database License (ODbL) v1.0 and Database Contents License (DbCL) v1.0",
+    "license_urls": [
+      "https://opendatacommons.org/licenses/odbl/1-0/",
+      "https://opendatacommons.org/licenses/dbcl/1-0/"
+    ],
+    "citation": "Andrea Dal Pozzolo, Olivier Caelen, Reid A. Johnson and Gianluca Bontempi. Calibrating Probability with Undersampling for Unbalanced Classification. In Symposium on Computational Intelligence and Data Mining (CIDM), IEEE, 2015.",
+    "raw_rows": 284807,
+    "raw_frauds": 492,
+    "raw_fraud_percent": 0.1727,
+    "duplicate_rows_removed": 1081,
+    "rows": 283726,
+    "frauds": 473,
+    "fraud_percent": 0.1667,
+    "amount_by_class": {
+      "legitimate": {
+        "median": 22.0,
+        "p95": 365.0
+      },
+      "fraud": {
+        "median": 9.82,
+        "p95": 655.82
+      }
+    }
+  },
+  "split": {
+    "train": {
+      "rows": 141863,
+      "frauds": 262,
+      "fraud_percent": 0.1847,
+      "time_start": 0.0,
+      "time_end": 84692.0
+    },
+    "validation": {
+      "rows": 70931,
+      "frauds": 118,
+      "fraud_percent": 0.1664,
+      "time_start": 84693.0,
+      "time_end": 139298.0
+    },
+    "test": {
+      "rows": 70932,
+      "frauds": 93,
+      "fraud_percent": 0.1311,
+      "time_start": 139298.0,
+      "time_end": 172792.0
+    },
+    "shared_boundary_timestamp": {
+      "time": 139298.0,
+      "validation_rows": 2,
+      "test_rows": 1
+    }
+  },
+  "features": [
+    "V1",
+    "V2",
+    "V3",
+    "V4",
+    "V5",
+    "V6",
+    "V7",
+    "V8",
+    "V9",
+    "V10",
+    "V11",
+    "V12",
+    "V13",
+    "V14",
+    "V15",
+    "V16",
+    "V17",
+    "V18",
+    "V19",
+    "V20",
+    "V21",
+    "V22",
+    "V23",
+    "V24",
+    "V25",
+    "V26",
+    "V27",
+    "V28",
+    "log_amount",
+    "hour_sin",
+    "hour_cos"
+  ],
+  "hyperparameters": {
+    "logistic_regression": {
+      "class_weight": "balanced",
+      "max_iter": 1000,
+      "solver": "lbfgs",
+      "random_state": 42
+    },
+    "random_forest": {
+      "n_estimators": 200,
+      "max_depth": 12,
+      "min_samples_leaf": 5,
+      "max_features": "sqrt",
+      "class_weight": "balanced_subsample",
+      "random_state": 42
+    },
+    "hist_gradient_boosting": {
+      "learning_rate": 0.08,
+      "max_iter": 300,
+      "early_stopping": true,
+      "validation_fraction": 0.1,
+      "n_iter_no_change": 15,
+      "l2_regularization": 0.1,
+      "min_samples_leaf": 20,
+      "class_weight": "balanced",
+      "random_state": 42
+    }
+  },
+  "class_weight": "balanced (random forest: balanced_subsample)",
+  "score_note": "Cutoffs are applied to predict_proba scores. class_weight='balanced' shifts those scores; they are not calibrated fraud probabilities.",
+  "selection_rule": "Select the model with the highest validation PR-AUC. Ties prefer higher validation F1 at the F1 cutoff, then histogram gradient boosting, random forest, logistic regression.",
+  "selected_model": "random_forest",
+  "models": {
+    "logistic_regression": {
+      "display_name": "Logistic regression",
+      "fit": {
+        "fit_seconds": 0.7502,
+        "converged": true
+      },
+      "validation_ranking": {
+        "pr_auc": 0.7484,
+        "roc_auc": 0.9462,
+        "pr_auc_unrounded": 0.7484074257455406,
+        "roc_auc_unrounded": 0.9462288716019059
+      },
+      "test_ranking": {
+        "pr_auc": 0.6921,
+        "roc_auc": 0.9287,
+        "pr_auc_unrounded": 0.6920811981985303,
+        "roc_auc_unrounded": 0.9287184918944625
+      },
+      "f1_cutoff": {
+        "rule": "Maximize F1 on the validation window. Ties prefer higher precision, then a higher cutoff.",
+        "validation": {
+          "threshold": 0.99,
+          "precision": 0.4824,
+          "recall": 0.8136,
+          "f1": 0.6057,
+          "accuracy": 0.9982,
+          "tn": 70710,
+          "fp": 103,
+          "fn": 22,
+          "tp": 96,
+          "n": 70931,
+          "n_fraud": 118,
+          "alerts": 199
+        },
+        "test": {
+          "threshold": 0.99,
+          "precision": 0.4586,
+          "recall": 0.7742,
+          "f1": 0.576,
+          "accuracy": 0.9985,
+          "tn": 70754,
+          "fp": 85,
+          "fn": 21,
+          "tp": 72,
+          "n": 70932,
+          "n_fraud": 93,
+          "alerts": 157
+        }
+      },
+      "high_recall_cutoff": {
+        "rule": "On the validation window, among cutoffs with recall >= 0.80, maximize precision. Ties prefer higher recall, then a higher cutoff.",
+        "target_recall": 0.8,
+        "validation": {
+          "threshold": 0.99,
+          "precision": 0.4824,
+          "recall": 0.8136,
+          "f1": 0.6057,
+          "accuracy": 0.9982,
+          "tn": 70710,
+          "fp": 103,
+          "fn": 22,
+          "tp": 96,
+          "n": 70931,
+          "n_fraud": 118,
+          "alerts": 199
+        },
+        "test": {
+          "threshold": 0.99,
+          "precision": 0.4586,
+          "recall": 0.7742,
+          "f1": 0.576,
+          "accuracy": 0.9985,
+          "tn": 70754,
+          "fp": 85,
+          "fn": 21,
+          "tp": 72,
+          "n": 70932,
+          "n_fraud": 93,
+          "alerts": 157
+        }
+      },
+      "best_validation_recall_on_grid": 1.0,
+      "test_at_0_5": {
+        "threshold": 0.5,
+        "precision": 0.0253,
+        "recall": 0.871,
+        "f1": 0.0493,
+        "accuracy": 0.9559,
+        "tn": 67724,
+        "fp": 3115,
+        "fn": 12,
+        "tp": 81,
+        "n": 70932,
+        "n_fraud": 93,
+        "alerts": 3196
+      }
+    },
+    "random_forest": {
+      "display_name": "Random forest",
+      "fit": {
+        "fit_seconds": 31.7975
+      },
+      "validation_ranking": {
+        "pr_auc": 0.7873,
+        "roc_auc": 0.9801,
+        "pr_auc_unrounded": 0.7873202647043434,
+        "roc_auc_unrounded": 0.9801329809450386
+      },
+      "test_ranking": {
+        "pr_auc": 0.8002,
+        "roc_auc": 0.9692,
+        "pr_auc_unrounded": 0.8002173745442436,
+        "roc_auc_unrounded": 0.9691996556783997
+      },
+      "f1_cutoff": {
+        "rule": "Maximize F1 on the validation window. Ties prefer higher precision, then a higher cutoff.",
+        "validation": {
+          "threshold": 0.49,
+          "precision": 0.8762,
+          "recall": 0.7797,
+          "f1": 0.8251,
+          "accuracy": 0.9995,
+          "tn": 70800,
+          "fp": 13,
+          "fn": 26,
+          "tp": 92,
+          "n": 70931,
+          "n_fraud": 118,
+          "alerts": 105
+        },
+        "test": {
+          "threshold": 0.49,
+          "precision": 0.9189,
+          "recall": 0.7312,
+          "f1": 0.8144,
+          "accuracy": 0.9996,
+          "tn": 70833,
+          "fp": 6,
+          "fn": 25,
+          "tp": 68,
+          "n": 70932,
+          "n_fraud": 93,
+          "alerts": 74
+        }
+      },
+      "high_recall_cutoff": {
+        "rule": "On the validation window, among cutoffs with recall >= 0.80, maximize precision. Ties prefer higher recall, then a higher cutoff.",
+        "target_recall": 0.8,
+        "validation": {
+          "threshold": 0.33,
+          "precision": 0.8205,
+          "recall": 0.8136,
+          "f1": 0.817,
+          "accuracy": 0.9994,
+          "tn": 70792,
+          "fp": 21,
+          "fn": 22,
+          "tp": 96,
+          "n": 70931,
+          "n_fraud": 118,
+          "alerts": 117
+        },
+        "test": {
+          "threshold": 0.33,
+          "precision": 0.8182,
+          "recall": 0.7742,
+          "f1": 0.7956,
+          "accuracy": 0.9995,
+          "tn": 70823,
+          "fp": 16,
+          "fn": 21,
+          "tp": 72,
+          "n": 70932,
+          "n_fraud": 93,
+          "alerts": 88
+        }
+      },
+      "best_validation_recall_on_grid": 1.0,
+      "test_at_0_5": {
+        "threshold": 0.5,
+        "precision": 0.9178,
+        "recall": 0.7204,
+        "f1": 0.8072,
+        "accuracy": 0.9995,
+        "tn": 70833,
+        "fp": 6,
+        "fn": 26,
+        "tp": 67,
+        "n": 70932,
+        "n_fraud": 93,
+        "alerts": 73
+      }
+    },
+    "hist_gradient_boosting": {
+      "display_name": "Histogram gradient boosting",
+      "fit": {
+        "fit_seconds": 0.5766,
+        "n_iter_": 43
+      },
+      "validation_ranking": {
+        "pr_auc": 0.733,
+        "roc_auc": 0.91,
+        "pr_auc_unrounded": 0.7330087382590559,
+        "roc_auc_unrounded": 0.9099852272648397
+      },
+      "test_ranking": {
+        "pr_auc": 0.7381,
+        "roc_auc": 0.9531,
+        "pr_auc_unrounded": 0.7381340305824349,
+        "roc_auc_unrounded": 0.9531499339635372
+      },
+      "f1_cutoff": {
+        "rule": "Maximize F1 on the validation window. Ties prefer higher precision, then a higher cutoff.",
+        "validation": {
+          "threshold": 0.97,
+          "precision": 0.8571,
+          "recall": 0.7627,
+          "f1": 0.8072,
+          "accuracy": 0.9994,
+          "tn": 70798,
+          "fp": 15,
+          "fn": 28,
+          "tp": 90,
+          "n": 70931,
+          "n_fraud": 118,
+          "alerts": 105
+        },
+        "test": {
+          "threshold": 0.97,
+          "precision": 0.7821,
+          "recall": 0.6559,
+          "f1": 0.7135,
+          "accuracy": 0.9993,
+          "tn": 70822,
+          "fp": 17,
+          "fn": 32,
+          "tp": 61,
+          "n": 70932,
+          "n_fraud": 93,
+          "alerts": 78
+        }
+      },
+      "high_recall_cutoff": {
+        "rule": "On the validation window, among cutoffs with recall >= 0.80, maximize precision. Ties prefer higher recall, then a higher cutoff.",
+        "target_recall": 0.8,
+        "validation": {
+          "threshold": 0.76,
+          "precision": 0.3909,
+          "recall": 0.8051,
+          "f1": 0.5263,
+          "accuracy": 0.9976,
+          "tn": 70665,
+          "fp": 148,
+          "fn": 23,
+          "tp": 95,
+          "n": 70931,
+          "n_fraud": 118,
+          "alerts": 243
+        },
+        "test": {
+          "threshold": 0.76,
+          "precision": 0.348,
+          "recall": 0.7634,
+          "f1": 0.4781,
+          "accuracy": 0.9978,
+          "tn": 70706,
+          "fp": 133,
+          "fn": 22,
+          "tp": 71,
+          "n": 70932,
+          "n_fraud": 93,
+          "alerts": 204
+        }
+      },
+      "best_validation_recall_on_grid": 0.9831,
+      "test_at_0_5": {
+        "threshold": 0.5,
+        "precision": 0.2098,
+        "recall": 0.828,
+        "f1": 0.3348,
+        "accuracy": 0.9957,
+        "tn": 70549,
+        "fp": 290,
+        "fn": 16,
+        "tp": 77,
+        "n": 70932,
+        "n_fraud": 93,
+        "alerts": 367
+      }
+    }
+  },
+  "baseline": {
+    "test_prevalence": 0.0013,
+    "test_majority_class_accuracy": 0.9987,
+    "no_skill_pr_auc": 0.0013,
+    "no_skill_roc_auc": 0.5
+  },
+  "selected_model_test_bootstrap_95ci": {
+    "resamples": 1000,
+    "seed": 42,
+    "note": "95% percentile interval from resampling test rows independently. This ignores temporal correlation, so it understates some sources of uncertainty.",
+    "intervals": {
+      "precision": {
+        "low": 0.85,
+        "high": 0.9733,
+        "n_valid": 1000
+      },
+      "recall": {
+        "low": 0.6395,
+        "high": 0.8182,
+        "n_valid": 1000
+      },
+      "f1": {
+        "low": 0.7437,
+        "high": 0.8744,
+        "n_valid": 1000
+      },
+      "pr_auc": {
+        "low": 0.7148,
+        "high": 0.8751,
+        "n_valid": 1000
+      }
+    }
+  },
+  "permutation_importance_validation": {
+    "model": "random_forest",
+    "scoring": "average_precision",
+    "n_repeats": 5,
+    "rows": 70931,
+    "features": [
+      {
+        "feature": "V14",
+        "mean_pr_auc_drop": 0.061038,
+        "std": 0.017641
+      },
+      {
+        "feature": "V12",
+        "mean_pr_auc_drop": 0.038576,
+        "std": 0.00849
+      },
+      {
+        "feature": "V4",
+        "mean_pr_auc_drop": 0.035365,
+        "std": 0.013479
+      },
+      {
+        "feature": "V16",
+        "mean_pr_auc_drop": 0.023315,
+        "std": 0.009144
+      },
+      {
+        "feature": "V3",
+        "mean_pr_auc_drop": 0.020677,
+        "std": 0.001891
+      },
+      {
+        "feature": "V17",
+        "mean_pr_auc_drop": 0.008945,
+        "std": 0.002846
+      },
+      {
+        "feature": "V1",
+        "mean_pr_auc_drop": 0.006249,
+        "std": 0.00872
+      },
+      {
+        "feature": "V18",
+        "mean_pr_auc_drop": 0.004997,
+        "std": 0.004419
+      },
+      {
+        "feature": "V5",
+        "mean_pr_auc_drop": 0.004278,
+        "std": 0.002073
+      },
+      {
+        "feature": "V9",
+        "mean_pr_auc_drop": 0.00272,
+        "std": 0.007599
+      },
+      {
+        "feature": "V26",
+        "mean_pr_auc_drop": 0.001887,
+        "std": 0.003723
+      },
+      {
+        "feature": "log_amount",
+        "mean_pr_auc_drop": 0.001396,
+        "std": 0.000695
+      },
+      {
+        "feature": "V23",
+        "mean_pr_auc_drop": 0.00103,
+        "std": 0.000606
+      },
+      {
+        "feature": "V28",
+        "mean_pr_auc_drop": 0.000953,
+        "std": 0.001123
+      },
+      {
+        "feature": "V22",
+        "mean_pr_auc_drop": 0.000674,
+        "std": 0.000614
+      },
+      {
+        "feature": "V24",
+        "mean_pr_auc_drop": 0.000452,
+        "std": 0.0034
+      },
+      {
+        "feature": "hour_cos",
+        "mean_pr_auc_drop": 0.000282,
+        "std": 0.000925
+      },
+      {
+        "feature": "V27",
+        "mean_pr_auc_drop": 0.000167,
+        "std": 0.000717
+      },
+      {
+        "feature": "V25",
+        "mean_pr_auc_drop": 0.00012,
+        "std": 0.001309
+      },
+      {
+        "feature": "V2",
+        "mean_pr_auc_drop": 5e-05,
+        "std": 0.002836
+      },
+      {
+        "feature": "V11",
+        "mean_pr_auc_drop": -0.000236,
+        "std": 0.011886
+      },
+      {
+        "feature": "V20",
+        "mean_pr_auc_drop": -0.000459,
+        "std": 0.001971
+      },
+      {
+        "feature": "V19",
+        "mean_pr_auc_drop": -0.000691,
+        "std": 0.000851
+      },
+      {
+        "feature": "V8",
+        "mean_pr_auc_drop": -0.000814,
+        "std": 0.001178
+      },
+      {
+        "feature": "V21",
+        "mean_pr_auc_drop": -0.000956,
+        "std": 0.003671
+      },
+      {
+        "feature": "V15",
+        "mean_pr_auc_drop": -0.001247,
+        "std": 0.001295
+      },
+      {
+        "feature": "V7",
+        "mean_pr_auc_drop": -0.001686,
+        "std": 0.004656
+      },
+      {
+        "feature": "V13",
+        "mean_pr_auc_drop": -0.00218,
+        "std": 0.000726
+      },
+      {
+        "feature": "V6",
+        "mean_pr_auc_drop": -0.00371,
+        "std": 0.00367
+      },
+      {
+        "feature": "hour_sin",
+        "mean_pr_auc_drop": -0.004625,
+        "std": 0.001394
+      },
+      {
+        "feature": "V10",
+        "mean_pr_auc_drop": -0.009961,
+        "std": 0.006207
+      }
+    ]
+  },
+  "training_window_fraud_percent_by_hour": [
+    {
+      "hour_bin": 0,
+      "transactions": 3931,
+      "frauds": 2,
+      "fraud_percent": 0.0509
+    },
+    {
+      "hour_bin": 1,
+      "transactions": 2213,
+      "frauds": 2,
+      "fraud_percent": 0.0904
+    },
+    {
+      "hour_bin": 2,
+      "transactions": 1573,
+      "frauds": 21,
+      "fraud_percent": 1.335
+    },
+    {
+      "hour_bin": 3,
+      "transactions": 1818,
+      "frauds": 13,
+      "fraud_percent": 0.7151
+    },
+    {
+      "hour_bin": 4,
+      "transactions": 1082,
+      "frauds": 6,
+      "fraud_percent": 0.5545
+    },
+    {
+      "hour_bin": 5,
+      "transactions": 1679,
+      "frauds": 11,
+      "fraud_percent": 0.6552
+    },
+    {
+      "hour_bin": 6,
+      "transactions": 1822,
+      "frauds": 3,
+      "fraud_percent": 0.1647
+    },
+    {
+      "hour_bin": 7,
+      "transactions": 3366,
+      "frauds": 23,
+      "fraud_percent": 0.6833
+    },
+    {
+      "hour_bin": 8,
+      "transactions": 5148,
+      "frauds": 5,
+      "fraud_percent": 0.0971
+    },
+    {
+      "hour_bin": 9,
+      "transactions": 7841,
+      "frauds": 15,
+      "fraud_percent": 0.1913
+    },
+    {
+      "hour_bin": 10,
+      "transactions": 8246,
+      "frauds": 2,
+      "fraud_percent": 0.0243
+    },
+    {
+      "hour_bin": 11,
+      "transactions": 8474,
+      "frauds": 43,
+      "fraud_percent": 0.5074
+    },
+    {
+      "hour_bin": 12,
+      "transactions": 7703,
+      "frauds": 9,
+      "fraud_percent": 0.1168
+    },
+    {
+      "hour_bin": 13,
+      "transactions": 7565,
+      "frauds": 9,
+      "fraud_percent": 0.119
+    },
+    {
+      "hour_bin": 14,
+      "transactions": 8012,
+      "frauds": 13,
+      "fraud_percent": 0.1623
+    },
+    {
+      "hour_bin": 15,
+      "transactions": 7807,
+      "frauds": 14,
+      "fraud_percent": 0.1793
+    },
+    {
+      "hour_bin": 16,
+      "transactions": 7770,
+      "frauds": 14,
+      "fraud_percent": 0.1802
+    },
+    {
+      "hour_bin": 17,
+      "transactions": 7874,
+      "frauds": 12,
+      "fraud_percent": 0.1524
+    },
+    {
+      "hour_bin": 18,
+      "transactions": 8548,
+      "frauds": 10,
+      "fraud_percent": 0.117
+    },
+    {
+      "hour_bin": 19,
+      "transactions": 7945,
+      "frauds": 7,
+      "fraud_percent": 0.0881
+    },
+    {
+      "hour_bin": 20,
+      "transactions": 8946,
+      "frauds": 8,
+      "fraud_percent": 0.0894
+    },
+    {
+      "hour_bin": 21,
+      "transactions": 9875,
+      "frauds": 14,
+      "fraud_percent": 0.1418
+    },
+    {
+      "hour_bin": 22,
+      "transactions": 8943,
+      "frauds": 3,
+      "fraud_percent": 0.0335
+    },
+    {
+      "hour_bin": 23,
+      "transactions": 3682,
+      "frauds": 3,
+      "fraud_percent": 0.0815
+    }
+  ],
+  "runtime_seconds": 85.7529
+}
